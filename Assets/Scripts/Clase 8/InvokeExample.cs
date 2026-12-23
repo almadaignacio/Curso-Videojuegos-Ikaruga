@@ -7,7 +7,7 @@ public class InvokeExample : MonoBehaviour
 
     void Start()
     {
-        // 1. INVOKE: Llama a "Explorar" una sola vez después de 4 segundos.
+        // 1. INVOKE: Llama a "Explotar" una sola vez después de 4 segundos.
         // Usamos nameof() en lugar de texto plano ("Explotar") para evitar errores de tipeo.
         Invoke(nameof(Explotar), 4f);
 
