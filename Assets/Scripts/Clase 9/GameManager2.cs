@@ -10,9 +10,9 @@ public enum EstadoPartida
     GameOver
 }
 
-public class GameManager : MonoBehaviour
+public class GameManager2 : MonoBehaviour
 {
-    public static GameManager Instance;
+    public static GameManager2 Instance;
     public bool isGamePaused;
     public int score;
 

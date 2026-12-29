@@ -1,14 +1,15 @@
 using UnityEngine;
 
-public class PlayerHealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviour, IDamageable
 {
-    [SerializeField]
-    private int health = 100;
-
-    public void TakeDamage(int damage)
+    // Método exigido por la interfaz IDamageable
+    public void TakeDamage(int amount)
     {
-        health -= damage;
-
-        Debug.Log("Vida actual: " + health);
+        // Delegamos el descuento de vida al GameManager que ya tenemos
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.TakeDamage(amount);
+            Debug.Log("Player recibió " + amount + " de daño. Vida actual: " + GameManager.Instance.currentHealth);
+        }
     }
 }

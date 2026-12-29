@@ -2,13 +2,12 @@ using UnityEngine;
 
 public class Conjurer : Enemy
 {
-    public void Fireball()
-    {
-        Debug.Log("El Conjurer lanza un ataque a distancia");
-    }
+    // No necesita sobrescribir TakeDamage si recibe el daño normal.
+    // Ya es IDamageable automáticamente por ser hijo de Enemy.
 
-    public override void Attack()
+    protected override void Die()
     {
-        Debug.Log("El Conjurer realiza un ataque a distancia");
+        Debug.Log("El Conjurer libera una explosión mágica al morir.");
+        base.Die(); // Ejecuta la suma de puntos y el Destroy del padre
     }
 }

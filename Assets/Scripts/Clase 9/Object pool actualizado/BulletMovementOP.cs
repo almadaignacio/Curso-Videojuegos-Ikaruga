@@ -4,6 +4,7 @@ public class BulletMovementOP : MonoBehaviour
 {
     public float velocity = 20f;
     public float lifetime = 3f;
+    public int damage = 20; // Daño que inflige esta bala
 
     private Rigidbody rb;
 
@@ -29,7 +30,16 @@ public class BulletMovementOP : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
-        // 1. Pedimos la explosión al pool
+        // Evitamos que la bala se auto-destruya o dañe al jugador si rozan al disparar
+        if (collision.gameObject.CompareTag("Player")) return;
+
+        // 1. Verificamos si el objeto golpeado implementa la interfaz IDamageable
+        if (collision.gameObject.TryGetComponent(out IDamageable damageableTarget))
+        {
+            damageableTarget.TakeDamage(damage);
+        }
+
+        // 2. Pedimos la explosión al pool (ocorre choque contra enemigo o contra pared)
         GameObject explosion = ObjectPoolMultiple.Instance.GetPooledObject("explosion");
 
         if (explosion != null)
@@ -40,7 +50,7 @@ public class BulletMovementOP : MonoBehaviour
             explosion.transform.rotation = Quaternion.LookRotation(contacto.normal);
         }
 
-        // 2. Desactivamos la bala para devolverla al pool
+        // 3. Desactivamos la bala para devolverla al pool
         DisableBullet();
     }
 

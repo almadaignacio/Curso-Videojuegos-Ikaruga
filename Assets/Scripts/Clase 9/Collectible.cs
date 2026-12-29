@@ -8,7 +8,7 @@ public class Collectible : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            GameManager.Instance.AddScore(scoreValue);
+            GameManager2.Instance.AddScore(scoreValue);
 
             Destroy(gameObject);
         }

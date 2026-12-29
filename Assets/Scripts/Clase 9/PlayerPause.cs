@@ -11,12 +11,12 @@ public class PlayerPause : MonoBehaviour
         {
             if (isPaused)
             {
-                GameManager.Instance.ResumeGame();
+                GameManager2.Instance.ResumeGame();
                 isPaused = false;
             }
             else
             {
-                GameManager.Instance.PauseGame();
+                GameManager2.Instance.PauseGame();
                 isPaused = true;
             }
         }
